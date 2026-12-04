@@ -1,0 +1,39 @@
+name: hosted-lora-trainers
+version: 0.1.0
+category: ai-training
+summary: "Train a FLUX LoRA on a hosted trainer (fal, Replicate) when no GPU is free: zip the checked dataset, start the job, download the weights. Paid per run."
+needs: {env: [FAL_KEY, REPLICATE_API_TOKEN], tools: [python3, curl]}
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec; third-party tools/models keep their own licenses (see refs)"
+status: draft
+proven: false
+public_candidate: true
+routes:
+  - id: own-gpu-first
+    cost: local
+    needs: {tools: [python3], env: []}
+    note: "flux-lora-ai-toolkit on homelab/Vast is cheaper per run"
+  - id: fal
+    cost: paid
+    needs: {tools: [curl], env: [FAL_KEY]}
+    note: "fal flux LoRA fast training endpoint; check price on the day"
+  - id: replicate
+    cost: paid
+    needs: {tools: [curl], env: [REPLICATE_API_TOKEN]}
+    note: "ostris flux-dev-lora-trainer on Replicate"
+level: L0
+outcome_id: train-image-lora
+verification: L0
+outcome: "LoRA weights from a hosted trainer"
+inputs: "dataset zip, provider key"
+tools: "python3, curl"
+compute: own
+domain_knowledge: "spec/SPEC.md + refs/refs.yaml"
+evidence: "outcome/results.json (run r_18918f9a59, route own-gpu-first, 2026-12-04; 1 checks passed)"
+reliability: "0/1"
+cost: "provider per-run price"
+compatibility: "macOS 15+ Apple silicon (author machine); Linux + CUDA for GPU routes"
+paid_required: false
+own_route: own-gpu-first
+authored_by: agent:content

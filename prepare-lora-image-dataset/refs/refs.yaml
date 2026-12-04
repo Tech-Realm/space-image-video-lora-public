@@ -1,0 +1,2 @@
+refs:
+  - {url: "https://github.com/ostris/ai-toolkit", rights: "link-only", note: "dataset layout (image + same-name .txt)"}

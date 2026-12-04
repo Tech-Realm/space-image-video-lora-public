@@ -1,0 +1,11 @@
+checks:
+  - name: dataset-good
+    description: "12 synthetic 512x640 PNGs with captions"
+    run: "W=$(mktemp -d); python3 $LP_PACK_DIR/code/make_dataset.py $W good >/dev/null && python3 $LP_PACK_DIR/code/check_dataset.py $W --trigger zxq"
+    expect_regex: "12 images, 0 problems"
+  - name: dataset-bad-caught
+    description: "missing caption, missing trigger, small image, duplicate all reported"
+    run: "W=$(mktemp -d); python3 $LP_PACK_DIR/code/make_dataset.py $W bad >/dev/null; python3 $LP_PACK_DIR/code/check_dataset.py $W --trigger zxq; test $? -eq 1 && echo CAUGHT"
+    expect_regex: "no caption[\\s\\S]*lacks trigger[\\s\\S]*below 512[\\s\\S]*duplicate[\\s\\S]*CAUGHT"
+rubric:
+  - "Output matches spec/SPEC.md Goal."

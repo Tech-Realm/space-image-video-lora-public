@@ -1,0 +1,32 @@
+name: prepare-lora-image-dataset
+version: 0.1.0
+category: ai-training
+summary: "Get an image LoRA dataset ready before paying for GPU time: every image captioned with the trigger word, minimum size met, duplicates removed. Stdlib checker reads PNG, JPEG and WebP."
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec; third-party tools/models keep their own licenses (see refs)"
+status: tested
+proven: false
+public_candidate: true
+routes:
+  - id: python-stdlib
+    cost: local
+    run: "python3 code/check_dataset.py dataset --trigger zxq"
+    needs: {tools: [python3], env: []}
+    note: "captions: write by hand or with a local VLM (Ollama llava/qwen2.5vl) and edit"
+level: L2
+outcome_id: prepare-lora-image-dataset
+verification: L2
+outcome: "Validated image+caption dataset folder"
+inputs: "images + captions"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md + refs/refs.yaml"
+evidence: "outcome/results.json (run r_ac78422b34, route python-stdlib, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.6s local compute per run, API $0 (free route python-stdlib)"
+compatibility: "macOS 15+ Apple silicon (author machine); Linux + CUDA for GPU routes"
+paid_required: false
+own_route: python-stdlib
+authored_by: agent:content

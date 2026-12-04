@@ -1,0 +1,3 @@
+refs:
+  - {url: "https://replicate.com/ostris/flux-dev-lora-trainer", rights: "link-only"}
+  - {url: "https://fal.ai/models/fal-ai/flux-lora-fast-training", rights: "link-only"}

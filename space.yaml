@@ -1,0 +1,9 @@
+id: image-video-lora-public
+title: "Image & video LoRA training (public packs)"
+category: ai-training
+category_title: "AI training & models"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the image-video-lora space: 2 complete public packs."
+license: MIT
+env: [FAL_KEY, HF_TOKEN, REPLICATE_API_TOKEN]
